@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <title>GladME Documentation</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+            background: #f9fafb;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #1e293b;
+        }
+
+        pre {
+            background: #111827;
+            color: #e5e7eb;
+            padding: 10px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="content">Loading...</div>
+
+    <script>
+        fetch('/HOW_TO_RUN.md')
+            .then(res => res.text())
+            .then(text => {
+                document.getElementById('content').innerHTML = marked.parse(text);
+            });
+    </script>
+</body>
+
+</html>
